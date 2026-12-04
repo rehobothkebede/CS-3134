@@ -1,5 +1,6 @@
 import AVFoundation
 import Combine
+import CoreLocation
 import Foundation
 
 // Session operations run on one background queue; UI changes run on the main queue.
@@ -99,17 +100,32 @@ final class CameraController: NSObject, ObservableObject, AVCapturePhotoCaptureD
         }
     }
 
-    func capture() {
+    func capture(location: CLLocation) {
         sessionQueue.async {
-            guard self.session.isRunning, !self.captureInProgress else { return }
+            guard !self.captureInProgress else { return }
+            guard self.session.isRunning else {
+                self.showError("Camera is not ready. Please tap Take Photo again.")
+                return
+            }
+            guard location.horizontalAccuracy >= 0,
+                  abs(location.timestamp.timeIntervalSinceNow) < 30,
+                  CLLocationCoordinate2DIsValid(location.coordinate) else {
+                self.showError("A recent location is needed. Please tap Take Photo again.")
+                return
+            }
             self.captureInProgress = true
             DispatchQueue.main.async {
                 self.isCapturing = true
                 self.photoData = nil
                 self.location = nil
-                self.message = "Taking photo…"
+                self.message = "Taking photo..."
             }
             let settings = AVCapturePhotoSettings(format: [AVVideoCodecKey: AVVideoCodecType.jpeg])
+            // Write GPS into the JPEG itself so the extractor can read it later.
+            settings.metadata = GPSMetadata(
+                latitude: location.coordinate.latitude,
+                longitude: location.coordinate.longitude
+            ).imageMetadata
             // The starter app supports portrait orientation.
             if let connection = self.output.connection(with: .video),
                connection.isVideoRotationAngleSupported(90) {

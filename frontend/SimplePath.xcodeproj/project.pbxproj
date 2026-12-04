@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		000000000000000000000018 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000E /* LocationManager.swift */; };
 		000000000000000000000014 /* SimplePathApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000A /* SimplePathApp.swift */; };
 		000000000000000000000015 /* CameraView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000B /* CameraView.swift */; };
 		000000000000000000000016 /* CameraController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000C /* CameraController.swift */; };
@@ -14,6 +15,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		00000000000000000000000E /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		00000000000000000000000A /* SimplePathApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimplePathApp.swift; sourceTree = "<group>"; };
 		00000000000000000000000B /* CameraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraView.swift; sourceTree = "<group>"; };
 		00000000000000000000000C /* CameraController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraController.swift; sourceTree = "<group>"; };
@@ -38,6 +40,7 @@
 				00000000000000000000000A /* SimplePathApp.swift */,
 				00000000000000000000000B /* CameraView.swift */,
 				00000000000000000000000C /* CameraController.swift */,
+				00000000000000000000000E /* LocationManager.swift */,
 				00000000000000000000000D /* Extraction.swift */,
 				000000000000000000000003 /* Products */,
 			);
@@ -115,6 +118,7 @@
 				000000000000000000000014 /* SimplePathApp.swift in Sources */,
 				000000000000000000000015 /* CameraView.swift in Sources */,
 				000000000000000000000016 /* CameraController.swift in Sources */,
+				000000000000000000000018 /* LocationManager.swift in Sources */,
 				000000000000000000000017 /* Extraction.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -150,6 +154,7 @@
 				DEVELOPMENT_TEAM = GCW5MQLBBY;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Simple Path uses the camera to capture a photo for your walking route.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Simple Path adds GPS coordinates to the photos you take.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -172,6 +177,7 @@
 				DEVELOPMENT_TEAM = GCW5MQLBBY;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Simple Path uses the camera to capture a photo for your walking route.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Simple Path adds GPS coordinates to the photos you take.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;

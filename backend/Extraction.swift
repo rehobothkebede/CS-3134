@@ -5,6 +5,15 @@ import ImageIO
 struct GPSMetadata: Codable {
     let latitude: Double
     let longitude: Double
+
+    var imageMetadata: [String: Any] {
+        [kCGImagePropertyGPSDictionary as String: [
+            kCGImagePropertyGPSLatitude as String: abs(latitude),
+            kCGImagePropertyGPSLatitudeRef as String: latitude < 0 ? "S" : "N",
+            kCGImagePropertyGPSLongitude as String: abs(longitude),
+            kCGImagePropertyGPSLongitudeRef as String: longitude < 0 ? "W" : "E"
+        ]]
+    }
 }
 
 // Function to extract GPS metadata from an image

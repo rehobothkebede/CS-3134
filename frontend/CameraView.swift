@@ -4,6 +4,7 @@ import UIKit
 
 struct CameraView: View {
     @StateObject private var camera = CameraController()
+    @StateObject private var locationManager = LocationManager()
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
@@ -33,6 +34,13 @@ struct CameraView: View {
                 .font(.callout)
                 .multilineTextAlignment(.center)
 
+            if let errorMessage = locationManager.errorMessage {
+                Text(errorMessage)
+                    .font(.caption)
+                    .foregroundStyle(.red)
+                    .multilineTextAlignment(.center)
+            }
+
             if let location = camera.location {
                 Text("Latitude: \(location.latitude)\nLongitude: \(location.longitude)")
                     .font(.callout.monospacedDigit())
@@ -47,20 +55,29 @@ struct CameraView: View {
                 }
             }
 
-            Button(action: camera.capture) {
-                Label(camera.isCapturing ? "Capturing…" : "Take Photo", systemImage: "camera.fill")
+            Button {
+                locationManager.requestForPhoto { location in
+                    camera.capture(location: location)
+                }
+            } label: {
+                Label(locationManager.isRequesting ? "Getting location..." :
+                        (camera.isCapturing ? "Capturing..." : "Take Photo"), systemImage: "camera.fill")
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
             }
             .buttonStyle(.borderedProminent)
-            .disabled(!camera.isReady || camera.isCapturing)
+            .disabled(!camera.isReady || camera.isCapturing || locationManager.isRequesting)
         }
         .padding()
         .onAppear { if scenePhase == .active { camera.start() } }
-        .onDisappear { camera.stop() }
+        .onDisappear {
+            locationManager.cancelRequest()
+            camera.stop()
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { camera.start() }
             else { camera.stop() }
+            if phase == .background { locationManager.cancelRequest() }
         }
     }
 }
