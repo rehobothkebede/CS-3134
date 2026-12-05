@@ -4,7 +4,15 @@ import SwiftUI
 struct SimplePathApp: App {
     var body: some Scene {
         WindowGroup {
-            CameraView()
+            TabView {
+                CameraView()
+                    .tabItem { Label("Camera", systemImage: "camera") }
+
+                NavigationStack {
+                    MapDisplay()
+                }
+                .tabItem { Label("Map", systemImage: "map") }
+            }
         }
     }
 }
