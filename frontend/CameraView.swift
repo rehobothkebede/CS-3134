@@ -3,6 +3,8 @@ import SwiftUI
 import UIKit
 
 struct CameraView: View {
+    var onPhotoCaptured: (GPSMetadata) -> Void = { _ in }
+
     @StateObject private var camera = CameraController()
     @StateObject private var locationManager = LocationManager()
     @Environment(\.scenePhase) private var scenePhase
@@ -69,6 +71,11 @@ struct CameraView: View {
             .disabled(!camera.isReady || camera.isCapturing || locationManager.isRequesting)
         }
         .padding()
+        .onReceive(camera.$location) { location in
+            // Only publish GPS extracted from a successfully processed photo.
+            // Starting another capture must not clear the existing map marker.
+            if let location { onPhotoCaptured(location) }
+        }
         .onAppear { if scenePhase == .active { camera.start() } }
         .onDisappear {
             locationManager.cancelRequest()
