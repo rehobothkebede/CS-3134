@@ -2,8 +2,7 @@ import heapq
 import math
 import itertools
 
-
-def haversine(G, node1, node2):
+def estimation(G, node1, node2):
     # Calculate straight-line distance between two graph nodes in meters.
     lat1 = math.radians(G.nodes[node1]["y"])
     lon1 = math.radians(G.nodes[node1]["x"])
@@ -26,7 +25,6 @@ def haversine(G, node1, node2):
         math.sqrt(a),
         math.sqrt(1 - a)
     )
-
 
 def astar(G, start_node, goal_node):
     # Priority queue
@@ -58,7 +56,7 @@ def astar(G, start_node, goal_node):
         # Ignore outdated queue entries
         expected_f = (
             g_score[current]
-            + haversine(G, current, goal_node)
+            + estimation(G, current, goal_node)
         )
 
         if current_f > expected_f:
@@ -116,7 +114,7 @@ def astar(G, start_node, goal_node):
                 # Allow reopening if a better path is found
                 closed_set.discard(neighbor)
 
-                h = haversine(
+                h = estimation(
                     G,
                     neighbor,
                     goal_node
