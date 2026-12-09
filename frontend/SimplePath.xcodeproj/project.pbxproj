@@ -14,6 +14,12 @@
 		000000000000000000000018 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000E /* LocationManager.swift */; };
 		000000000000000000000019 /* MapDisplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000F /* MapDisplay.swift */; };
 		000000000000000000000030 /* MapLibre in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000032 /* MapLibre */; };
+		000000000000000000000040 /* OfflineRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000041 /* OfflineRouter.swift */; };
+		000000000000000000000042 /* CampusMapModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000043 /* CampusMapModel.swift */; };
+		000000000000000000000044 /* campus_graph.json in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000045 /* campus_graph.json */; };
+		000000000000000000000046 /* campus_places.json in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000047 /* campus_places.json */; };
+		000000000000000000000048 /* campus_style.json in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000049 /* campus_style.json */; };
+		00000000000000000000004A /* campus_manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000004B /* campus_manifest.json */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -24,6 +30,12 @@
 		00000000000000000000000E /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
 		00000000000000000000000F /* MapDisplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapDisplay.swift; sourceTree = "<group>"; };
 		00000000000000000000001E /* SimplePath.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = SimplePath.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000041 /* OfflineRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineRouter.swift; sourceTree = "<group>"; };
+		000000000000000000000043 /* CampusMapModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CampusMapModel.swift; sourceTree = "<group>"; };
+		000000000000000000000045 /* campus_graph.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Resources/campus_graph.json; sourceTree = "<group>"; };
+		000000000000000000000047 /* campus_places.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Resources/campus_places.json; sourceTree = "<group>"; };
+		000000000000000000000049 /* campus_style.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Resources/campus_style.json; sourceTree = "<group>"; };
+		00000000000000000000004B /* campus_manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Resources/campus_manifest.json; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -41,6 +53,12 @@
 		000000000000000000000002 = {
 			isa = PBXGroup;
 			children = (
+				00000000000000000000004B /* campus_manifest.json */,
+				000000000000000000000049 /* campus_style.json */,
+				000000000000000000000047 /* campus_places.json */,
+				000000000000000000000045 /* campus_graph.json */,
+				000000000000000000000043 /* CampusMapModel.swift */,
+				000000000000000000000041 /* OfflineRouter.swift */,
 				00000000000000000000000A /* SimplePathApp.swift */,
 				00000000000000000000000F /* MapDisplay.swift */,
 				00000000000000000000000B /* CameraView.swift */,
@@ -117,6 +135,10 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				00000000000000000000004A /* campus_manifest.json in Resources */,
+				000000000000000000000048 /* campus_style.json in Resources */,
+				000000000000000000000046 /* campus_places.json in Resources */,
+				000000000000000000000044 /* campus_graph.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -127,6 +149,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				000000000000000000000042 /* CampusMapModel.swift in Sources */,
+				000000000000000000000040 /* OfflineRouter.swift in Sources */,
 				000000000000000000000014 /* SimplePathApp.swift in Sources */,
 				000000000000000000000019 /* MapDisplay.swift in Sources */,
 				000000000000000000000015 /* CameraView.swift in Sources */,

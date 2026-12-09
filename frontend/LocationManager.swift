@@ -8,6 +8,7 @@ final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelega
 
     private let manager = CLLocationManager()
     private var onLocation: ((CLLocation) -> Void)?
+    private var timeout: Timer?
 
     override init() {
         super.init()
@@ -29,7 +30,14 @@ final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelega
         case .notDetermined:
             manager.requestWhenInUseAuthorization()
         case .authorizedWhenInUse, .authorizedAlways:
-            manager.requestLocation()
+            // GPS can work without Wi-Fi; allow time for a fresh outdoor fix.
+            if timeout == nil {
+                timeout = Timer.scheduledTimer(withTimeInterval: 45, repeats: false) { [weak self] _ in
+                    self?.errorMessage = "A precise GPS location was not found. Move outdoors and try again."
+                    self?.cancelRequest()
+                }
+            }
+            manager.startUpdatingLocation()
         case .denied, .restricted:
             errorMessage = "Allow location in Settings to take a photo with GPS."
             cancelRequest()
@@ -40,6 +48,8 @@ final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelega
     }
 
     func cancelRequest() {
+        timeout?.invalidate()
+        timeout = nil
         manager.stopUpdatingLocation()
         onLocation = nil
         isRequesting = false
@@ -55,11 +65,11 @@ final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelega
         didUpdateLocations locations: [CLLocation]
     ) {
         guard isRequesting else { return }
-        guard let location = locations.last else {
-            errorMessage = "No location was found. Please try again."
-            cancelRequest()
-            return
-        }
+        guard let location = locations.last(where: {
+            $0.horizontalAccuracy >= 0 && $0.horizontalAccuracy <= 50 &&
+            abs($0.timestamp.timeIntervalSinceNow) < 15 &&
+            CLLocationCoordinate2DIsValid($0.coordinate)
+        }) else { return } // Continue waiting rather than attaching a stale/coarse fix.
 
         // The camera checks freshness and accuracy before embedding GPS tags.
         let completion = onLocation
@@ -72,6 +82,7 @@ final class LocationManager: NSObject, ObservableObject, CLLocationManagerDelega
         didFailWithError error: Error
     ) {
         guard isRequesting else { return }
+        if (error as? CLError)?.code == .locationUnknown { return }
         cancelRequest()
         errorMessage = "Could not get photo location: \(error.localizedDescription)"
     }

@@ -108,6 +108,7 @@ final class CameraController: NSObject, ObservableObject, AVCapturePhotoCaptureD
                 return
             }
             guard location.horizontalAccuracy >= 0,
+                  location.horizontalAccuracy <= 50,
                   abs(location.timestamp.timeIntervalSinceNow) < 30,
                   CLLocationCoordinate2DIsValid(location.coordinate) else {
                 self.showError("A recent location is needed. Please tap Take Photo again.")
