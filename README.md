@@ -39,9 +39,7 @@ More help: [Apple's device setup guide](https://developer.apple.com/documentatio
 - [OpenStreetMap Licensing](https://www.openstreetmap.org/copyright)
 - [SwiftUI](https://developer.apple.com/documentation/swiftui)
 - [MapLibre iOS](https://maplibre.org/maplibre-native/ios/latest/documentation/maplibre/)
-<<<<<<< HEAD
 - [A* Algorithm](https://adacomputerscience.org/concepts/path_a_star)
-=======
 - [Combine](https://developer.apple.com/documentation/combine)
 - [ObservableObject](https://developer.apple.com/documentation/combine/observableobject)
 - [Published](https://developer.apple.com/documentation/combine/published)
@@ -53,4 +51,3 @@ More help: [Apple's device setup guide](https://developer.apple.com/documentatio
 - [Codable](https://developer.apple.com/documentation/swift/codable)
 - [A* Pathfinding](https://www.redblobgames.com/pathfinding/a-star/introduction.html)
 - [Haversine Formula](https://www.movable-type.co.uk/scripts/latlong.html)
->>>>>>> 309103bb4375838f7255c1e03fcc91f7e9cdc9ae
