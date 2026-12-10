@@ -39,3 +39,4 @@ More help: [Apple's device setup guide](https://developer.apple.com/documentatio
 - [OpenStreetMap Licensing](https://www.openstreetmap.org/copyright)
 - [SwiftUI](https://developer.apple.com/documentation/swiftui)
 - [MapLibre iOS](https://maplibre.org/maplibre-native/ios/latest/documentation/maplibre/)
+- [A* Algorithm](https://adacomputerscience.org/concepts/path_a_star)

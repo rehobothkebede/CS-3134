@@ -20,29 +20,62 @@ def estimation(G, node1, node2):
 
     return 2 * 6371000 * math.asin(math.sqrt(a))
 
-def astar(G, start_node, goal_node):
-    try:
-        path = nx.astar_path(
-            G,
-            start_node,
-            goal_node,
-            heuristic=lambda n1, n2: estimation(G, n1, n2),
-            weight="length"
+def astar(G, start, goal):
+    # Set of vertices that need to be explored
+    open_list = [start]
+    # Set of vertices that have already been explored
+    visited = set()
+    # Vertices that are being used to reconstruct the shortest path
+    came_from = {start: None}
+    # Cost from start to a vertex
+    g_score = {start: 0}
+
+    # Run while there are still vertices to explore
+    while open_list:
+        # We select the vertex with the lowest estimated cost of an edge 
+        # passing through the vertex. This acts as a priority queue,
+        # where the vertex with the lowest cost is explored first.
+        current = min(
+            open_list,
+            key=lambda n: g_score[n] + estimation(G, n, goal)
         )
 
-        distance = nx.path_weight(G, path, weight="length")
+        # Remove the current vertex from the set because it's being explored
+        open_list.remove(current)
 
-        print("Route found!")
-        print(f"Total distance: {distance:.2f} meters")
-        print(f"Nodes in route: {len(path)}")
+        # Check if we have reached the destination vertex 
+        if current == goal:
+            # If so, we reconstrucct the path back to the starting vertex
+            path = []
 
-        return path
-   
-    # Check if path is found or if starting point is found
-    except nx.NetworkXNoPath:
-        print("No walking path found")
-        return None
-    
-    except nx.NodeNotFound:
-        print("Starting point not found")
-        return None
+            while current is not None:
+                path.append(current)
+                current = came_from[current]
+
+            return path[::-1]
+
+        # Add the current vertex to the set of explored vertices
+        visited.add(current)
+
+        # Use NetworkX library to get the adjacent vertices of the current vertex
+        for neighbor in G.neighbors(current):
+
+            if neighbor in visited:
+                continue
+            
+            # Calculate the actual cost of the starting vertex to the current vertex
+            g = g_score[current] + G.edges[current, neighbor]["length"]
+
+            # Check if the newly calculate g_socre is less the previously
+            # calculated g_score
+            if g < g_score.get(neighbor, float("inf")):
+
+                # If so, we update the information
+                g_score[neighbor] = g
+                came_from[neighbor] = current
+
+                # Then we add the adjacent vertex to the list to explore
+                if neighbor not in open_list:
+                    open_list.append(neighbor)
+
+    return None
